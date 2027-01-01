@@ -1,0 +1,13 @@
+[Unit]
+Description=DCS Server Log Reader (info)
+Requires=dcs-log-info@%i.socket
+After=dcs-log-info@%i.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cat
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dcs@%i
+SyslogLevel=info

@@ -1,0 +1,13 @@
+[Unit]
+Description=DCS Server Log Reader (warning)
+Requires=dcs-log-warning@%i.socket
+After=dcs-log-warning@%i.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cat
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dcs@%i
+SyslogLevel=warning

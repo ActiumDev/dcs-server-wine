@@ -1,0 +1,12 @@
+[Unit]
+Description=DCS Server Log FIFO (err)
+Documentation=https://github.com/ArkYk/DCS_API/blob/master/DCS_ControlAPI.md
+
+Before=dcs-server@%i.service
+
+[Socket]
+ListenFIFO=%h/.wine/drive_c/DCS_configs/DCS.%i/Logs/journal-err.log
+SocketMode=0600
+ExecStartPre=/usr/bin/rm -f %h/.wine/drive_c/DCS_configs/DCS.%i/Logs/journal-err.log
+RemoveOnStop=yes
+Service=dcs-log-err@%i.service

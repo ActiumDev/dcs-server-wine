@@ -1,0 +1,13 @@
+[Unit]
+Description=DCS Server Log Reader (err)
+Requires=dcs-log-err@%i.socket
+After=dcs-log-err@%i.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cat
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dcs@%i
+SyslogLevel=err

@@ -21,6 +21,9 @@ After=dcs-updater-repair.service
 Wants=realweather@%i.service
 After=realweather@%i.service
 
+Requires=dcs-log-err@%i.socket dcs-log-warning@%i.socket dcs-log-info@%i.socket
+After=dcs-log-err@%i.socket dcs-log-warning@%i.socket dcs-log-info@%i.socket
+
 # server(s) and updater must not run simultaneously
 Conflicts=dcs-updater.service
 Conflicts=dcs-updater-repair.service
