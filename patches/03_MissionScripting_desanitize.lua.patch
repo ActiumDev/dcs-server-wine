@@ -1,0 +1,15 @@
+--- Scripts/MissionScripting.lua~
++++ Scripts/MissionScripting.lua
+@@ -13,9 +13,9 @@
+ end
+ 
+ do
+-	sanitizeModule('os')
+-	sanitizeModule('io')
+-	sanitizeModule('lfs')
++--	sanitizeModule('os')
++--	sanitizeModule('io')
++--	sanitizeModule('lfs')
+ 	_G['require'] = nil
+ 	_G['loadlib'] = nil
+ 	_G['package'] = nil

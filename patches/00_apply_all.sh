@@ -1,4 +1,13 @@
 #!/bin/sh -eux
 
-patch -d ~/.wine/drive_c/DCS_server -i ~/patches/01_MissionScripting.lua.patch -p0 --forward --batch || true
-python3 ~/patches/02_WebGUI_reverse_proxy_fix.py
+cd ~/patches
+DCS_DIR=~/.wine/drive_c/DCS_server
+
+for file in [0-9][0-9]_* ; do
+	[ "$file" = "${0##*/}" ] && continue
+	case "$file" in
+		*.patch) patch -d "$DCS_DIR" -i "$PWD/$file" -p0 --forward --batch --no-backup-if-mismatch -r - || true ;;
+		*.py) python3 "$file" ;;
+		*.sh) sh "$file" ;;
+	esac
+done
