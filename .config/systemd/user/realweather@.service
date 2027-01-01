@@ -13,4 +13,10 @@ WantedBy=default.target
 [Service]
 WorkingDirectory=%h/.wine/drive_c/DCS_configs/DCS.%i/RealWeather/
 Type=oneshot
-ExecStart=/bin/bash -c "%h/bin/realweather -input \"%h/.wine/drive_c/DCS_configs/DCS.%i/Missions/$$(grep miz \"%h/.wine/drive_c/DCS_configs/DCS.%i/Config/serverSettings.lua\" | sort -n | head -n1 | awk -F'\\\\' '{print $$NF}' | sed -E 's/_realweather\\.miz\"/.miz/g')\" -output \"%h/.wine/drive_c/DCS_configs/DCS.%i/Missions/$$(grep miz \"%h/.wine/drive_c/DCS_configs/DCS.%i/Config/serverSettings.lua\" | sort -n | head -n1 | awk -F'\\\\' '{print $$NF}' | sed -E 's/(_realweather)?\\.miz\"/_realweather.miz/g')\""
+Environment=DCS_DIR=%h/.wine/drive_c/DCS_configs/DCS.%i
+ExecStart=/bin/bash -c "rc=0; \
+    while IFS= read -r m; do \
+        m=$${m##*[\\\\/]}; m=$${m%%.miz*}; m=$${m%%_realweather}; \
+        %h/bin/realweather -input \"$$DCS_DIR/Missions/$$m.miz\" -output \"$$DCS_DIR/Missions/$${m}_realweather.miz\" || rc=1; \
+    done < <(grep -F '.miz\"' \"$$DCS_DIR/Config/serverSettings.lua\"); \
+    exit $$rc"
