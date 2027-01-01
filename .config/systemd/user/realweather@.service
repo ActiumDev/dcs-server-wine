@@ -1,0 +1,22 @@
+[Unit]
+Description=RealWeather
+Documentation=
+
+AssertFileNotEmpty=%h/.wine/drive_c/DCS_configs/DCS.%i/RealWeather/config.toml
+AssertFileNotEmpty=%h/bin/realweather
+
+Before=dcs-server@%i.service
+
+[Install]
+WantedBy=default.target
+
+[Service]
+WorkingDirectory=%h/.wine/drive_c/DCS_configs/DCS.%i/RealWeather/
+Type=oneshot
+Environment=DCS_DIR=%h/.wine/drive_c/DCS_configs/DCS.%i
+ExecStart=/bin/bash -c "rc=0; \
+    while IFS= read -r m; do \
+        m=$${m##*[\\\\/]}; m=$${m%%.miz*}; m=$${m%%_realweather}; \
+        %h/bin/realweather -input \"$$DCS_DIR/Missions/$$m.miz\" -output \"$$DCS_DIR/Missions/$${m}_realweather.miz\" || rc=1; \
+    done < <(grep -F '.miz\"' \"$$DCS_DIR/Config/serverSettings.lua\"); \
+    exit $$rc"
